@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+*.err.log
+*.out.log
+
+# Temp / QA screenshots
+check-desktop.png
+check-mobile.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

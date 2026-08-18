@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>雪线回声 / Interactive Music Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game" class="game" data-mode="intro">
+    <canvas id="atmosphere" class="atmosphere" aria-hidden="true"></canvas>
+
+    <section class="media-stage" aria-label="游戏画面">
+      <img id="scene-image" class="scene-image" alt="雪夜里的旧舞厅">
+      <video id="scene-video" class="scene-video" muted playsinline loop preload="metadata"></video>
+      <div class="image-shade" aria-hidden="true"></div>
+      <div class="frost-layer" aria-hidden="true"></div>
+    </section>
+
+    <header class="top-hud" data-overlay>
+      <button id="ui-toggle" class="utility-button" type="button">隐藏界面</button>
+      <div class="track-title" aria-live="polite">
+        <span id="chapter-label">序章</span>
+        <strong id="scene-title">雪线回声</strong>
+      </div>
+      <div class="stats" aria-label="当前状态">
+        <span>热源 <b id="stat-heat">2</b></span>
+        <span>频率 <b id="stat-signal">0</b></span>
+        <span>风险 <b id="stat-risk">1</b></span>
+      </div>
+    </header>
+
+    <aside class="route-drawer" id="route-drawer" data-overlay aria-label="行动记录">
+      <button id="route-toggle" class="drawer-tab" type="button">记录</button>
+      <h2>行动记录</h2>
+      <ol id="route-list"></ol>
+    </aside>
+
+    <section class="intro-card" id="intro-card" data-overlay>
+      <p>原创互动影游</p>
+      <h1>雪线回声</h1>
+      <span>极寒城市里的最后一间舞厅正在发出求救频率。你不是观众，你要把灯、门和信号重新接上。</span>
+      <button id="start-button" class="primary-action" type="button">进入舞厅</button>
+    </section>
+
+    <aside class="cast-strip" id="cast-strip" data-overlay aria-label="角色状态">
+      <figure>
+        <img src="assets/courier.png" alt="调音师林骁">
+        <figcaption><b>林骁</b><span>频率调音师</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/sentinel.png" alt="巡逻机器人">
+        <figcaption><b>哨兵</b><span>红光巡逻中</span></figcaption>
+      </figure>
+    </aside>
+
+    <section class="story-panel" id="story-panel" data-overlay aria-live="polite">
+      <p id="speaker-label">旁白</p>
+      <h2 id="beat-title">雪夜入口</h2>
+      <div id="story-text" class="story-text"></div>
+      <div class="panel-actions" id="panel-actions"></div>
+    </section>
+
+    <section class="rhythm-panel" id="rhythm-panel" data-overlay hidden aria-label="节奏同步">
+      <div class="rhythm-head">
+        <span>同步发电机频率</span>
+        <b id="sync-score">0 / 3</b>
+      </div>
+      <div class="beat-track" aria-hidden="true">
+        <span class="beat-zone"></span>
+        <span class="beat-cursor"></span>
+      </div>
+      <button id="sync-button" class="sync-button" type="button">在亮区按下 Space</button>
+    </section>
+
+    <nav class="choice-dock" id="choice-dock" data-overlay hidden aria-label="分支选择"></nav>
+
+    <footer class="command-bar" data-overlay>
+      <span>Space 同步</span>
+      <span>1-3 选择</span>
+      <span>H 隐藏界面</span>
+      <span>L 记录</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
